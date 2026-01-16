@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirPods: The Future of Sound</title>
+    <style>
+        :root {
+            --bg-light: #ffffff;
+            --accent-blue: #0071e3;
+            --text-dark: #1d1d1f;
+            --text-gray: #86868b;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow: hidden;
+        }
+
+        .background-blob {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,113,227,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+
+        .slide {
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            box-sizing: border-box;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active { display: flex; }
+
+        h1 { font-size: 4rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+        .subtitle { font-size: 1.6rem; color: var(--accent-blue); margin-bottom: 20px; font-weight: 500; }
+
+        .model-selector { display: flex; gap: 15px; margin: 30px 0; }
+        .model-btn {
+            padding: 12px 25px;
+            border: 2px solid #e5e5e7;
+            background: white;
+            cursor: pointer;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .model-btn:hover { border-color: var(--accent-blue); }
+        .model-btn.active-model { 
+            background: var(--accent-blue); 
+            color: white; 
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 20px rgba(0,113,227,0.2);
+        }
+
+        .info-card { background: #f5f5f7; padding: 30px; border-radius: 24px; margin-top: 20px; max-width: 800px; }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin-top: 30px;
+        }
+        .spec-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #e5e5e7;
+            transition: 0.3s;
+        }
+        .spec-card h3 { color: var(--accent-blue); margin-top: 0; font-size: 1.2rem; }
+        .spec-card p { font-size: 0.9rem; color: var(--text-gray); line-height: 1.4; }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: var(--glass);
+            padding: 8px;
+            border-radius: 40px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            color: var(--text-gray);
+            cursor: pointer;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-btn.current { background: white; color: var(--accent-blue); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .price-tag { font-size: 5rem; font-weight: 800; color: var(--text-dark); margin: 10px 0; }
+        .cta-button {
+            padding: 18px 45px;
+            border-radius: 40px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="background-blob"></div>
+
+<section id="vision" class="slide active">
+    <div class="subtitle">The Vision</div>
+    <h1>Magic like you’ve<br>never heard.</h1>
+    
+    <div class="model-selector">
+        <div class="model-btn active-model" onclick="selectModel('AirPods 4', 'Students & Casual Users', 'Problem: Traditional headphones cause fatigue. Solution: An ultra-lightweight open-ear design with industry-leading comfort.')">AirPods 4</div>
+        <div class="model-btn" onclick="selectModel('AirPods Pro 2', 'Professionals & Travelers', 'Problem: Distracting environmental noise. Solution: 2x more Active Noise Cancellation and Adaptive Audio for focus.')">AirPods Pro 2</div>
+        <div class="model-btn" onclick="selectModel('AirPods Max', 'Audiophiles & Creators', 'Problem: Loss of sonic detail in wireless audio. Solution: High-fidelity custom drivers and computational audio.')">AirPods Max</div>
+    </div>
+
+    <div class="info-card">
+        <h2 id="product-name" style="margin-top:0">AirPods 4</h2>
+        <p id="target-audience"><strong>Target Audience:</strong> Students & Casual Users</p>
+        <p id="market-niche" style="color: var(--text-gray)"><strong>Market Niche:</strong> Problem: Traditional headphones cause fatigue. Solution: An ultra-lightweight open-ear design with industry-leading comfort.</p>
+    </div>
+</section>
+
+<section id="specs" class="slide">
+    <div class="subtitle">Under the Hood</div>
+    <h1>Engineered for perfection.</h1>
+    
+    <div class="specs-grid">
+        <div class="spec-card">
+            <h3>Apple H2 Chip</h3>
+            <p>The brain behind the sound. Processes audio 48,000 times per second to eliminate distortion in real-time.</p>
+        </div>
+        <div class="spec-card">
+            <h3>Spatial Audio</h3>
+            <p>Personalized 3D soundstage that tracks your head movements for a cinematic listening experience.</p>
+        </div>
+        <div class="spec-card">
+            <h3>Noise Cancellation</h3>
+            <p>Silence where it matters. Intelligently filters out city hum, jet engines, and wind noise.</p>
+        </div>
+        <div class="spec-card">
+            <h3>Battery Life</h3>
+            <p>Up to 30 hours of total listening time with the charging case. 5 minutes gives you 1 hour of playback.</p>
+        </div>
+        <div class="spec-card">
+            <h3>IP54 Rated</h3>
+            <p>Sweat, water, and dust resistant. Designed to keep up with your most intense workouts and weather.</p>
+        </div>
+        <div class="spec-card">
+            <h3>Force Sensors</h3>
+            <p>Precise control at your fingertips. Manage calls and tracks with a simple, tactile squeeze on the stem.</p>
+        </div>
+    </div>
+</section>
+
+<section id="ecosystem" class="slide">
+    <div class="subtitle">The Ecosystem</div>
+    <h1>Everything works as one.</h1>
+    <div style="max-width: 700px; text-align: left; margin-top: 20px;">
+        <p>• <strong>Auto Switching:</strong> Move seamlessly from a podcast on iPhone to a Mac video call.</p>
+        <p>• <strong>Audio Sharing:</strong> Easily connect two pairs of AirPods to a single Apple device to listen together.</p>
+        <p>• <strong>Find My:</strong> Never lose your gear. Track the charging case and each earbud individually.</p>
+        <p>• <strong>Accessories:</strong> Premium protective cases, USB-C fast chargers, and MagSafe connectivity.</p>
+    </div>
+</section>
+
+<section id="pricing" class="slide">
+    <div class="subtitle">Pricing & Availability</div>
+    <h1>Pick your perfect sound.</h1>
+    <div class="price-tag">Starting at $129</div>
+    <p style="color: var(--text-gray); margin-bottom: 30px;">Available with monthly installments and trade-in programs.</p>
+    
+    <button class="cta-button">Buy Now</button>
+</section>
+
+<div class="nav-controls">
+    <button class="nav-btn current" onclick="showSlide(0)">The Vision</button>
+    <button class="nav-btn" onclick="showSlide(1)">Specs</button>
+    <button class="nav-btn" onclick="showSlide(2)">Ecosystem</button>
+    <button class="nav-btn" onclick="showSlide(3)">Launch</button>
+</div>
+
+<script>
+    function showSlide(index) {
+        const slides = document.querySelectorAll('.slide');
+        const btns = document.querySelectorAll('.nav-btn');
+        slides.forEach(s => s.classList.remove('active'));
+        btns.forEach(b => b.classList.remove('current'));
+        slides[index].classList.add('active');
+        btns[index].classList.add('current');
+    }
+
+    function selectModel(name, audience, niche) {
+        document.getElementById('product-name').innerText = name;
+        document.getElementById('target-audience').innerHTML = "<strong>Target Audience:</strong> " + audience;
+        document.getElementById('market-niche').innerHTML = "<strong>Market Niche:</strong> " + niche;
+        const prices = {'AirPods 4': 'Starting at $129', 'AirPods Pro 2': 'Starting at $249', 'AirPods Max': 'Starting at $549'};
+        document.querySelector('.price-tag').innerText = prices[name];
+        const modelBtns = document.querySelectorAll('.model-btn');
+        modelBtns.forEach(btn => btn.classList.remove('active-model'));
+        event.target.classList.add('active-model');
+    }
+</script>
+
+</body>
+</html>
